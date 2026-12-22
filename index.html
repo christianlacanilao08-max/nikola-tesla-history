@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikola Tesla — The Man Who Lit the Modern World</title>
+  <meta name="description" content="An interactive historical journey through the life, inventions and legacy of Nikola Tesla — alternating current, the Tesla coil, wireless power and the visionary behind the modern grid.">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg-alt:#101a33;
+      --panel:#14203d;
+      --panel-2:#1a2a4d;
+      --ink:#e8edf7;
+      --muted:#9fb0cf;
+      --accent:#ffb648;
+      --accent-2:#7fd4ff;
+      --volt:#c9f0ff;
+      --line:rgba(127,212,255,.16);
+      --ok:#5ee6a8;
+      --radius:14px;
+      --shadow:0 18px 48px rgba(0,0,0,.45);
+      --font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+      --mono:"Consolas","SFMono-Regular",Menlo,monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--font);
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(127,212,255,.14), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(255,182,72,.08), transparent 55%),
+        linear-gradient(160deg,var(--bg),var(--bg-alt) 60%,#0a0f1d);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    ::selection{background:rgba(255,182,72,.35)}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    header.hero{
+      position:relative;
+      padding:88px 0 70px;
+      text-align:center;
+      overflow:hidden;
+    }
+    header.hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        repeating-linear-gradient(0deg,transparent 0 34px,rgba(127,212,255,.05) 34px 35px),
+        repeating-linear-gradient(90deg,transparent 0 34px,rgba(127,212,255,.05) 34px 35px);
+      pointer-events:none;
+      mask-image:radial-gradient(600px 300px at 50% 20%,#000,transparent 75%);
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      font:600 12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+      color:var(--accent);border:1px solid rgba(255,182,72,.4);background:rgba(255,182,72,.08);
+      padding:8px 14px;border-radius:999px;margin-bottom:26px;
+    }
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,182,72,.25);animation:pulse 2.2s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,182,72,.25)}50%{box-shadow:0 0 0 7px rgba(255,182,72,.08)}}
+    h1{
+      font-size:clamp(2.3rem,6.4vw,4.6rem);
+      line-height:1.06;letter-spacing:-.015em;font-weight:800;
+      max-width:14ch;margin:0 auto 18px;
+    }
+    h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lede{
+      max-width:34rem;margin:0 auto 30px;color:var(--muted);
+      font-size:clamp(1.02rem,2vw,1.18rem);
+    }
+    .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      font:600 15px/1 var(--font);color:var(--bg);
+      background:linear-gradient(180deg,var(--accent),#f0a02f);
+      border:0;border-radius:999px;padding:14px 24px;cursor:pointer;
+      box-shadow:0 10px 26px rgba(255,182,72,.35);transition:transform .15s,box-shadow .15s;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,182,72,.45)}
+    .btn.ghost{
+      background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;
+    }
+    .btn.ghost:hover{border-color:var(--accent-2);color:var(--accent-2)}
+    .stats{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:14px;margin:52px 0 0;max-width:760px;margin-left:auto;margin-right:auto;
+    }
+    .stat{
+      background:rgba(20,32,61,.6);border:1px solid var(--line);border-radius:var(--radius);
+      padding:18px 12px;backdrop-filter:blur(6px);
+    }
+    .stat b{display:block;font:700 1.6rem/1.1 var(--mono);color:var(--accent)}
+    .stat span{display:block;margin-top:6px;font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+    nav.toc{
+      position:sticky;top:0;z-index:50;margin-top:-6px;
+      background:rgba(11,16,32,.85);backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    nav.toc .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+    nav.toc a{
+      white-space:nowrap;color:var(--muted);font-size:.86rem;font-weight:600;
+      padding:7px 12px;border-radius:999px;transition:color .15s,background .15s;
+    }
+    nav.toc a:hover{color:var(--ink);background:rgba(127,212,255,.1);text-decoration:none}
+    section{padding:64px 0}
+    section:nth-of-type(even){background:rgba(16,26,51,.35)}
+    .kicker{
+      font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+      color:var(--accent-2);display:block;margin-bottom:12px;
+    }
+    h2{
+      font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.01em;
+      margin-bottom:14px;line-height:1.15;
+    }
+    .sub{color:var(--muted);max-width:60ch;margin-bottom:34px}
+    .grid{display:grid;gap:18px}
+    .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .card{
+      background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:24px;transition:transform .18s,border-color .18s;
+    }
+    .card:hover{transform:translateY(-3px);border-color:rgba(127,212,255,.4)}
+    .card .y{
+      font:700 .78rem/1 var(--mono);color:var(--accent);letter-spacing:.06em;
+      display:block;margin-bottom:10px;
+    }
+    .card h3{font-size:1.12rem;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:.95rem}
+    .timeline{position:relative;padding-left:26px}
+    .timeline::before{
+      content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));opacity:.45;
+    }
+    .tl-item{position:relative;padding-bottom:30px}
+    .tl-item:last-child{padding-bottom:0}
+    .tl-item::before{
+      content:"";position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;
+      background:var(--bg-alt);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(255,182,72,.15);
+    }
+    .tl-item .y{font:700 .82rem var(--mono);color:var(--accent);letter-spacing:.05em;display:block;margin-bottom:6px}
+    .tl-item h3{font-size:1.08rem;margin-bottom:6px}
+    .tl-item p{color:var(--muted);font-size:.94rem;max-width:66ch}
+    .invent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .inv{
+      background:linear-gradient(160deg,var(--panel-2),var(--panel));
+      border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    }
+    .inv .ico{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+      font-size:1.3rem;background:rgba(127,212,255,.12);border:1px solid rgba(127,212,255,.3);
+      margin-bottom:14px;
+    }
+    .inv h3{font-size:1.04rem;margin-bottom:6px}
+    .inv p{color:var(--muted);font-size:.9rem}
+    .inv .tag{display:inline-block;margin-top:10px;font:600 .7rem var(--mono);letter-spacing:.04em;color:var(--volt);background:rgba(127,212,255,.1);padding:4px 8px;border-radius:6px}
+    .quote{
+      text-align:center;max-width:44rem;margin:0 auto;padding:10px 4px;
+    }
+    .quote blockquote{
+      font-size:clamp(1.2rem,2.6vw,1.6rem);font-style:italic;font-weight:600;
+      line-height:1.4;letter-spacing:-.01em;
+    }
+    .quote cite{display:block;margin-top:16px;color:var(--muted);font-size:.92rem;font-style:normal}
+    .legacy{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .legacy-card{
+      background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+      border-radius:10px;padding:20px;
+    }
+    .legacy-card h3{font-size:1.02rem;margin-bottom:6px}
+    .legacy-card p{color:var(--muted);font-size:.92rem}
+    .quiz-card{
+      background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);
+      border-radius:var(--radius);padding:clamp(20px,4vw,34px);max-width:640px;margin:0 auto;
+    }
+    .quiz-card h3{font-size:1.25rem;margin-bottom:8px}
+    .quiz-card .q{color:var(--muted);margin-bottom:20px}
+    .opts{display:grid;gap:10px}
+    .opt{
+      text-align:left;font:600 .95rem/1.4 var(--font);color:var(--ink);
+      background:rgba(127,212,255,.06);border:1px solid var(--line);border-radius:10px;
+      padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s;
+    }
+    .opt:hover{border-color:var(--accent-2);background:rgba(127,212,255,.12)}
+    .opt:disabled{cursor:default;opacity:1}
+    .opt.correct{border-color:var(--ok);background:rgba(94,230,168,.12);color:var(--ok)}
+    .opt.wrong{border-color:#ff6b6b;background:rgba(255,107,107,.1);color:#ff9d9d}
+    .quiz-foot{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .quiz-foot .msg{font:600 .92rem var(--mono);color:var(--accent-2)}
+    .btn.sm{padding:10px 18px;font-size:.86rem}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    footer{
+      border-top:1px solid var(--line);padding:40px 0 56px;margin-top:10px;
+      text-align:center;color:var(--muted);font-size:.88rem;
+    }
+    footer .src{margin-top:10px;font-size:.8rem;opacity:.75}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    @media (max-width:620px){
+      header.hero{padding:64px 0 52px}
+      section{padding:48px 0}
+      .stats{margin-top:40px}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#timeline">Skip to timeline</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>The Visionary of the Electrical Age</span>
+      <h1>Nikola Tesla<br><span class="grad">The Man Who Lit the Future</span></h1>
+      <p class="lede">From a boy dreaming in a Balkan village to the inventor whose alternating-current system still powers every outlet, screen and engine on Earth — explore the man, the myth and the mind that electrified the modern world.</p>
+      <div class="cta-row">
+        <a class="btn" href="#timeline">Step Through His Life ↓</a>
+        <a class="btn ghost" href="#inventions">Explore the Inventions</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>~300</b><span>Patents worldwide</span></div>
+        <div class="stat"><b>1891</b><span>Tesla coil patented</span></div>
+        <div class="stat"><b>25¢</b><span>His salary at Edison Machine Works</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <div class="wrap">
+      <a href="#early">Early Years</a>
+      <a href="#edison">War of Currents</a>
+      <a href="#inventions">Inventions</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#legacy">Legacy</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </nav>
+
+  <section id="early">
+    <div class="wrap">
+      <span class="kicker">01 · Origins</span>
+      <h2>The Boy Who Saw Lightning in His Mind</h2>
+      <p class="sub">Known for amazement that bound intuition to engineering, Tesla's imagination was the engine of his genius.</p>
+      <div class="grid g2">
+        <div class="card">
+          <span class="y">1856 — SMILJAN, CROATIA</span>
+          <h3>Born Under a Thunderstorm</h3>
+          <p>Local lore holds that Tesla was born exactly as a lightning storm raged — a fitting omen. His father was an Orthodox priest and his mother, an inventor of household tools, who taught him to see mechanics everywhere.</p>
+        </div>
+        <div class="card">
+          <span class="y">HIS CHILDHOOD</span>
+          <h3>Built on Memorable Visions</h3>
+          <p>Tesla suffered vivid flashes and visions of images and objects from an early age — a trait he'd later call his greatest gift. He could visualize machines completely in his mind, run them, and only then build them.</p>
+        </div>
+        <div class="card">
+          <span class="y">1875 — GRAZ, AUSTRIA</span>
+          <h3>Challenging the Direct-Current Orthodoxy</h3>
+          <p>Watching a Gramme direct-current machine in a lecture, the young Tesla immediately insisted that direct current was a dead end — intensity where his professor saw impudence. The seed of his life's quest was planted.</p>
+        </div>
+        <div class="card">
+          <span class="y">1884 — NEW YORK</span>
+          <h3>“I Have Two Big Countries”</h3>
+          <p>Heeding an advisor's advice, a nearly penniless Tesla arrived in New York with a letter of introduction to Thomas Edison. He had four cents in his pocket — and an idea that would one day outshine the incandescent empire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="edison">
+    <div class="wrap">
+      <span class="kicker">02 · The Showdown</span>
+      <h2>The War of the Currents</h2>
+      <p class="sub">A clash of personalities and power systems that decided how electricity would be generated, transmitted and delivered to the world.</p>
+      <div class="grid g2">
+        <div class="card">
+          <span class="y">EDISON'S DC EMPIRE</span>
+          <h3>Direct Current: Powerful, but Limited</h3>
+          <p>Edison championed direct current flowing one way — simple, but lossy over distance. Stations were needed every mile or so, making it impractical to electrify a country.</p>
+        </div>
+        <div class="card">
+          <span class="y">TESLA'S AC ALTERNATIVE</span>
+          <h3>Alternating Current: Distance, Solved</h3>
+          <p>Tesla's polyphase system — using alternating current and transformers — could step voltage up for long-distance transmission and back down for safe use at home. One station could power a city.</p>
+        </div>
+        <div class="card">
+          <span class="y">1888 — THE PIVOT</span>
+          <h3>Westinghouse Sees the Future</h3>
+          <p>George Westinghouse licensed Tesla's patents and backed AC with his own fortune. The two agreed on a royalty of $2.50 per horsepower — a deal that would grow into a fortune Tesla would later surrender.</p>
+        </div>
+        <div class="card">
+          <span class="y">1893 — CHICAGO</span>
+          <h3>Lighting the World's Fair</h3>
+          <p>At the World's Columbian Exposition, Westinghouse and Tesla's AC system lit 100,000 lamps in the “White City” — a dazzling spectacle that made alternating current the technology to trust, in the public eye at least.</p>
+        </div>
+      </div>
+      <blockquote class="quote" style="margin-top:34px">
+        <blockquote>“The present is theirs; the future, for which I really worked, is mine.”</blockquote>
+        <cite>— Nikola Tesla, reflecting on the rivalry he ultimately outlived</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="inventions">
+    <div class="wrap">
+      <span class="kicker">03 · The Inventions</span>
+      <h2>Machines From Another Century</h2>
+      <p class="sub">Tesla's sketchbooks were decades ahead of their time. Several of his devices weren't fully recognized until decades after his death.</p>
+      <div class="invent-grid">
+        <div class="inv">
+          <div class="ico">⚡</div>
+          <h3>AC Motor &amp; Polyphase System</h3>
+          <p>Made long-distance power possible using a rotating magnetic field — the foundation of the entire modern electrical grid.</p>
+          <span class="tag">Patented 1888</span>
+        </div>
+        <div class="inv">
+          <div class="ico">🌀</div>
+          <h3>Tesla Coil</h3>
+          <p>Ideal for wireless transmission experiment, his resonant transformer produces extremely high-voltage, high-frequency alternating current.</p>
+          <span class="tag">Patented 1891</span>
+        </div>
+        <div class="inv">
+          <div class="ico">🌐</div>
+          <h3>Wireless Power &amp; Radio</h3>
+          <p>Tesla's tuned circuits and fundamental patents were used in radio. The US Supreme Court later recognized his primacy over Marconi's claims.</p>
+          <span class="tag">1890s</span>
+        </div>
+        <div class="inv">
+          <div class="ico">🔊</div>
+          <h3>Remote Control</h3>
+          <p>His 1898 radio-controlled boat anticipated robotics and modern remote controls, wireless steering for a boat without a wire or pilot.</p>
+          <span class="tag">Patented 1898</span>
+        </div>
+        <div class="inv">
+          <div class="ico">💡</div>
+          <h3>Fluorescent &amp; Arc Lighting</h3>
+          <p>Refined stabilized carbon arc lamps and low-pressure gas discharge tubes — a step toward the fluorescent tube.</p>
+          <span class="tag">1890s</span>
+        </div>
+        <div class="inv">
+          <div class="ico">⚙️</div>
+          <h3>First Practical Induction Motor</h3>
+          <p>His motor required no commutator or brushes, using rotating magnetic fields — helping drive the transition from steam to electric motors.</p>
+          <span class="tag">1887–1888</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <span class="kicker">04 · Timeline</span>
+      <h2>A Life Lived at Full Voltage</h2>
+      <p class="sub">The key milestones of a career that never stopped reaching for the impossible.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="y">1856</span>
+          <h3>Born in Smiljan, Croatia</h3>
+          <p>Nikola Tesla is born at midnight during a fierce lightning storm — an auspicious start in local folklore.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1875</span>
+          <h3>Challenges DC at Graz</h3>
+          <p>A student at the Austrian Polytechnic, Tesla clashes with his professor over the future of electricity — firm in his belief that direct current is a dead end.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1884</span>
+          <h3>Arrives in New York</h3>
+          <p>With just four cents, Tesla lands in America to meet Edison — the start of a brilliant, stormy partnership that would end in a famous feud.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1888</span>
+          <h3>Westinghouse Signs On</h3>
+          <p>George Westinghouse licenses Tesla's AC patents, giving the alternating-current system its industrial champion.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1891</span>
+          <h3>Patents the Tesla Coil</h3>
+          <p>His resonant high-voltage transformer becomes the workhorse of early radio experiments and a famous electrical spectacle.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1893</span>
+          <h3>Lights the White City</h3>
+          <p>AC power illuminates the World's Columbian Exposition in Chicago — a turning point in the public battle against DC.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1895</span>
+          <h3>Niagara Falls Power Plant</h3>
+          <p>Tesla's alternating-current design powers the world's first major hydroelectric plant, delivering electricity over 20 miles to Buffalo.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1898</span>
+          <h3>Demonstrates Radio Control</h3>
+          <p>At Madison Square Garden, Tesla steers a remote-controlled boat — astonishing crowds a generation before anyone thought of drones.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1901–1917</span>
+          <h3>Wardenclyffe Tower</h3>
+          <p>His dream of global wireless power collapses into debt after J.P. Morgan withdraws funding, and the tower is eventually demolished.</p>
+        </div>
+        <div class="tl-item">
+          <span class="y">1943</span>
+          <h3>Dies in New York</h3>
+          <p>Tesla passes away alone in the Hotel New Yorker at 86. His AC patents had long since expired, but his ideas were already woven into the fabric of civilization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="legacy">
+    <div class="wrap">
+      <span class="kicker">05 · Legacy</span>
+      <h2>Why Tesla Still Matters</h2>
+      <p class="sub">Forgetting his early eccentric flair, the tools he built are quietly running all around you, right now.</p>
+      <div class="legacy">
+        <div class="legacy-card">
+          <h3>The Grid You Live On</h3>
+          <p>Every transmission line, transformer and wall socket in the world rests on Tesla's polyphase AC foundations.</p>
+        </div>
+        <div class="legacy-card">
+          <h3>The SI Unit Named After Him</h3>
+          <p>The <strong>tesla</strong> (T) measures magnetic flux density — a permanent tribute to his rotating-field discoveries.</p>
+        </div>
+        <div class="legacy-card">
+          <h3>A New Generation of Hype</h3>
+          <p>From Elon Musk's EV company to countless gadgets, “Tesla” now stands for cutting-edge innovation.</p>
+        </div>
+        <div class="legacy-card">
+          <h3>Wireless Power in the Air</h3>
+          <p>Modern wireless charging, induction stovetops and even early radio owe a direct line to Tesla's resonant circuits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" style="padding-bottom:80px">
+    <div class="wrap">
+      <div class="quiz-card">
+        <span class="kicker">06 · Test Yourself</span>
+        <h3>How Well Do You Know Tesla?</h3>
+        <p class="q" id="questionText">Loading question…</p>
+        <div class="opts" id="options" role="listbox" aria-live="polite"></div>
+        <div class="quiz-foot">
+          <span class="msg" id="quizMsg" aria-live="polite"></span>
+          <button class="btn sm" id="nextBtn" type="button">Next Question →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Nikola Tesla</strong> — 1856–1943. An interactive history, crafted to honor the man who electrified the world.</p>
+      <p class="src">Facts condensed from publicly recorded biographical sources. · Built with HTML, CSS &amp; vanilla JS.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      "use strict";
+
+      var QUESTIONS = [
+        {
+          q: "What system of current did Tesla champion over Edison's direct current?",
+          opts: ["Static current", "Alternating current", "Pulse current", "Magnetic current"],
+          ans: 1,
+          why: "Tesla's polyphase alternating current made long-distance transmission practical."
+        },
+        {
+          q: "In which year did Tesla patent the Tesla coil?",
+          opts: ["1884", "1891", "1898", "1901"],
+          ans: 1,
+          why: "The resonant transformer was patented in 1891 and became a cornerstone of early radio experiments."
+        },
+        {
+          q: "Which power plant used Tesla's AC design to electrify Buffalo from 20 miles away?",
+          opts: ["Hoover Dam", "Niagara Falls", "Grand Coulee", "Three Gorges"],
+          ans: 1,
+          why: "The Niagara Falls plant (1895) proved AC's long-range capability and changed power generation forever."
+        },
+        {
+          q: "What spectacular technology did Tesla demonstrate at Madison Square Garden in 1898?",
+          opts: ["A radio-controlled boat", "A magnetic levitation train", "A working fluorescent bulb", "An X-ray machine"],
+          ans: 0,
+          why: "His remote-controlled boat hushed skeptics and anticipated modern robotics and wireless controls."
+        },
+        {
+          q: "What does the SI unit 'tesla' measure?",
+          opts: ["Electric current", "Electrical resistance", "Magnetic flux density", "Voltage"],
+          ans: 2,
+          why: "The tesla (T) measures magnetic flux density — a permanent tribute to his rotating-field discoveries."
+        }
+      ];
+
+      var qIdx = 0;
+      var locked = false;
+      var qEl = document.getElementById("questionText");
+      var oEl = document.getElementById("options");
+      var mEl = document.getElementById("quizMsg");
+      var nEl = document.getElementById("nextBtn");
+
+      function render(){
+        locked = false;
+        var item = QUESTIONS[qIdx];
+        qEl.textContent = item.q;
+        oEl.innerHTML = "";
+        mEl.textContent = "";
+        nEl.disabled = true;
+        nEl.textContent = qIdx === QUESTIONS.length - 1 ? "See Your Score" : "Next Question →";
+
+        item.opts.forEach(function(opt, i){
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.textContent = opt;
+          btn.setAttribute("role", "option");
+          btn.addEventListener("click", function(){ choose(i, btn); });
+          oEl.appendChild(btn);
+        });
+      }
+
+      function choose(i, btn){
+        if (locked) return;
+        locked = true;
+        var item = QUESTIONS[qIdx];
+        var all = oEl.querySelectorAll(".opt");
+        all.forEach(function(b){ b.disabled = true; });
+
+        if (i === item.ans){
+          btn.classList.add("correct");
+          mEl.textContent = "✓ Correct — " + item.why;
+        } else {
+          btn.classList.add("wrong");
+          all[item.ans].classList.add("correct");
+          mEl.textContent = "✗ Not quite — " + item.why;
+        }
+        nEl.disabled = false;
+      }
+
+      nEl.addEventListener("click", function(){
+        if (qIdx < QUESTIONS.length - 1){
+          qIdx++;
+          render();
+        } else {
+          mEl.textContent = "🎉 You've completed the journey through Tesla's life — go explore the timeline &amp; inventions again!";
+          nEl.disabled = true;
+          nEl.textContent = "Finished";
+          qEl.textContent = "That's the end of the quiz — but Tesla's story never really ends.";
+          oEl.innerHTML = "";
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
